@@ -1,0 +1,30 @@
+if (!currentConversationId) {
+          // 如果路由中没有，尝试从 localStorage 获取
+          const storedConversationId = localStorage.getItem('lastActiveConversationId');
+          if (storedConversationId) {
+            currentConversationId = storedConversationId;
+            navigate(`/user-conversation/${currentConversationId}`, { replace: true }); // 更新路由
+          } else {
+            // 如果 localStorage 也没有，则创建一个新的会话 ID
+            console.log("没有找到会话 ID，正在创建新的会话...");
+            const AIChatInstanceForCreate = BetterYeahChat.init({
+              root: "chat-container",
+              agentId: "dd76bf02e4e547a492034a7d28a9e0bb",
+              accessKey: "OTgwNWE2ZjIxMDFkNDdhYWFiNGM3YjNhYmE3ZDQyODYsNzA0MjIsMTc2MjUwMjIzMTE4Mg==",
+              workspaceId: "9805a6f2101d47aaab4c7b3aba7d4286",
+              user: {
+                id: "user-for-create",
+              },
+            });
+            const newConversationId = await AIChatInstanceForCreate.api.Conversation.create('新会话');
+            currentConversationId = newConversationId;
+            localStorage.setItem('lastActiveConversationId', newConversationId); // 存储到 localStorage
+            navigate(`/user-conversation/${newConversationId}`, { replace: true }); // 更新路由
+            console.log("已创建新的会话 ID 并更新路由:", newConversationId);
+          }
+        }
+
+        // 无论如何，确保 localStorage 存储了当前活跃的会话 ID
+        if (currentConversationId) {
+          localStorage.setItem('lastActiveConversationId', currentConversationId);
+        }

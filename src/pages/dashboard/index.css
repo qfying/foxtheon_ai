@@ -1,0 +1,6 @@
+.ant-layout-sider .ant-menu-light.ant-menu-root.ant-menu-inline,
+.ant-layout-sider .ant-menu-light > .ant-menu.ant-menu-root.ant-menu-inline,
+.ant-layout-sider .ant-menu-light.ant-menu-root.ant-menu-vertical,
+.ant-layout-sider .ant-menu-light > .ant-menu.ant-menu-root.ant-menu-vertical {
+  border-inline-end: none !important;
+}

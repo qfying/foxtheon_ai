@@ -1,0 +1,11 @@
+.login-container .ant-tabs-nav::before {
+  border-bottom: none !important;
+}
+
+.login-container .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #8b5cf6 !important; /* 紫色 */
+}
+
+.login-container .ant-tabs-tab-active .ant-tabs-tab-indicator {
+  background-color: #8b5cf6 !important; /* 紫色 */
+}
